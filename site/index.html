@@ -1275,8 +1275,11 @@ function filtered(){
   }
   const q = state.q.trim().toLowerCase();
   if (q){
+    // 仅对包名补查连字符写法，保留原始短语搜索和 @scope/ 边界。
+    const hyphenated = q.replace(/\s+/g, "-");
     list = list.filter(p =>
       (p.name||"").toLowerCase().includes(q) ||
+      (hyphenated !== q && (p.name||"").toLowerCase().includes(hyphenated)) ||
       (p.title||"").toLowerCase().includes(q) ||
       (p.desc||"").toLowerCase().includes(q) ||
       (p.descEn||"").toLowerCase().includes(q) ||
